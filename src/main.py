@@ -184,8 +184,8 @@ class main_cli(cmd.Cmd):
         efficiency = []
         parser = argparse.ArgumentParser(description="Plot magloop eficiency")
         parser.add_argument('-n', type=int, required=True, help="Number of loops") # Number of loops
-        parser.add_argument('-wd', type=float, required=True, help="In mm") # Conductor diameter
-        parser.add_argument('-ld', type=float, required=True, help="In mm") # Loop diameter
+        parser.add_argument('-wd', type=float, required=True, help="Conductor diameter in mm") # Conductor diameter
+        parser.add_argument('-ld', type=float, required=True, help="Loop diameter in mm") # Loop diameter
         parser.add_argument('-re', type=float, required=True, help="In Ohms") #Additional resistance due to external losses, due mainly from capacitor contact resistance and proximity-to-ground effects. Use Re=0.0 to assume the loop is in free-space with no capacitor losses
         try:
             args = parser.parse_args(arg.split())
