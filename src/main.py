@@ -122,13 +122,29 @@ class main_cli(cmd.Cmd):
         except SystemExit:
             pass
 
-    def do_tuner_calc(self, source_resistance: float , load_resistance: float, frequency: float) -> None:
+    def do_tuner_calc(self, arg: str) -> None:
         """Calculate the capacitance and inductance for an L-type antenna tuner"""
         parser = argparse.ArgumentParser(description="Calculate the capacitance and inductance for an L-type antenna tuner")
         parser.add_argument('sr', type=float, help="In Ohms")
         parser.add_argument('lr', type=float, help="In Ohms")
         parser.add_argument('f', type=float, help="In Hz")
-        pass
+        try:
+            args = parser.parse_args(arg.split())
+            source_resistance = float(args.sr)
+            load_resistance = float(args.lr)
+            frequency = float(args.f)
+
+            Q = math.sqrt(sl/sr-1)
+            Xs = Q * source_resistance # Series reactance (assuming the inductor)
+            Xp = load_resistance/Q # Parallel reactance (assuming the capacitor)
+
+            L = Xs/(2*math.pi*frequency)
+            C = Xp/(2*math.pi*frequency)
+
+            print(f"Inductance={L}")
+            print(f"Capacitance={C}")
+        except SystemExit:
+            pass
 
 
     def do_impedance_load(self, arg: str) -> None:
