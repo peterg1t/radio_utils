@@ -122,9 +122,18 @@ class main_cli(cmd.Cmd):
         except SystemExit:
             pass
 
+    def do_tuner_calc(self, source_resistance: float , load_resistance: float, frequency: float) -> None:
+        """Calculate the capacitance and inductance for an L-type antenna tuner"""
+        parser = argparse.ArgumentParser(description="Calculate the capacitance and inductance for an L-type antenna tuner")
+        parser.add_argument('sr', type=float, help="In Ohms")
+        parser.add_argument('lr', type=float, help="In Ohms")
+        parser.add_argument('f', type=float, help="In Hz")
+        pass
+
+
     def do_impedance_load(self, arg: str) -> None:
         """Calculate impedance from a pure resistive value on the Smith Chart (needs NanoVNA)"""
-        parser = argparse.ArgumentParser(description="Calculate impedance from the load")
+        parser = argparse.ArgumentParser(description="Calculate impedance from a pure resistive value on the Smith Chart (needs NanoVNA)")
         parser.add_argument('r', type=float, help="In Ohms")
         try:
             args = parser.parse_args(arg.split())
