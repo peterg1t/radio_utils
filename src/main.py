@@ -124,6 +124,16 @@ class main_cli(cmd.Cmd):
 
     def do_tuner_calc(self, arg: str) -> None:
         """Calculate the capacitance and inductance for an L-type antenna tuner"""
+        """https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Microwave_and_RF_Design_III_-_Networks_(Steer)/06%3A_Chapter_6/6.4%3A_The_L_Matching_Network"""
+        print("   Rsource           L           ")
+        print("  ┌/\\/\\/\\──────────((((──────┬───────/\\/\\/\\ Rload")
+        print("  │                          │          ")
+        print(" (~)                         ─          ")
+        print("  │                          ─ C        ")
+        print("  │                          │          ")
+        print(" ─┴─                         ┴          ")
+        print(" GND                        GND")
+
         parser = argparse.ArgumentParser(description="Calculate the capacitance and inductance for an L-type antenna tuner")
         parser.add_argument('sr', type=float, help="In Ohms")
         parser.add_argument('lr', type=float, help="In Ohms")
