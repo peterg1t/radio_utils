@@ -90,7 +90,7 @@ class main_cli(cmd.Cmd):
 
     def do_ant_len(self, arg:str) -> None:
         """Calculate the antenna length for a given frequency in MHz"""
-        parser = argparse.ArgumentParser(description="Calculate antenna length")
+        parser = argparse.ArgumentParser(description="Calculate the antenna length for a given frequency in MHz")
         parser.add_argument('frequency', help="In MHz")
         try:
             args = parser.parse_args(arg.split())
@@ -134,15 +134,15 @@ class main_cli(cmd.Cmd):
             load_resistance = float(args.lr)
             frequency = float(args.f)
 
-            Q = math.sqrt(sl/sr-1)
+            Q = math.sqrt((load_resistance/source_resistance)-1)
             Xs = Q * source_resistance # Series reactance (assuming the inductor)
             Xp = load_resistance/Q # Parallel reactance (assuming the capacitor)
 
             L = Xs/(2*math.pi*frequency)
-            C = Xp/(2*math.pi*frequency)
+            C = 1/(2*math.pi*frequency*Xp)
 
-            print(f"Inductance={L}")
-            print(f"Capacitance={C}")
+            print(f"Inductance={L}", "H")
+            print(f"Capacitance={C}", "F")
         except SystemExit:
             pass
 
