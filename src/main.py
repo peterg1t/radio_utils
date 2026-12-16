@@ -134,6 +134,28 @@ class main_cli(cmd.Cmd):
         print(" ─┴─                         ┴          ")
         print(" GND                        GND")
 
+        def format_inductance(value: float) -> str:
+            if value >= 1:
+                return f"{value:.4g} H"
+            elif value >= 1e-3:
+                return f"{value * 1e3:.4g} mH"
+            elif value >= 1e-6:
+                return f"{value * 1e6:.4g} µH"
+            else:
+                return f"{value * 1e9:.4g} nH"
+
+        def format_capacitance(value: float) -> str:
+            if value >= 1:
+                return f"{value:.4g} F"
+            elif value >= 1e-3:
+                return f"{value * 1e3:.4g} mF"
+            elif value >= 1e-6:
+                return f"{value * 1e6:.4g} µF"
+            elif value >= 1e-9:
+                return f"{value * 1e9:.4g} nF"
+            else:
+                return f"{value * 1e12:.4g} pF"
+
         parser = argparse.ArgumentParser(description="Calculate the capacitance and inductance for an L-type antenna tuner")
         parser.add_argument('sr', type=float, help="In Ohms")
         parser.add_argument('lr', type=float, help="In Ohms")
@@ -151,8 +173,10 @@ class main_cli(cmd.Cmd):
             L = Xs/(2*math.pi*frequency)
             C = 1/(2*math.pi*frequency*Xp)
 
-            print(f"Inductance={L}", "H")
-            print(f"Capacitance={C}", "F")
+#            print(f"Inductance={L}", "H")
+#            print(f"Capacitance={C}", "F")
+            print(f"Inductance={format_inductance(L)}", f"({L} H)")
+            print(f"Capacitance={format_capacitance(C)}", f"({C} F)")
         except SystemExit:
             pass
 
