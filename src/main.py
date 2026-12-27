@@ -162,7 +162,7 @@ class main_cli(cmd.Cmd):
             else:
                 return f"{value * 1e12:.4g} pF"
 
-        parser = argparse.ArgumentParser(description="Calculate the capacitance and inductance for an L-type antenna tuner", formatter_class=argparse.ArgumentDefaultsHelpFormatter)
+        parser = argparse.ArgumentParser(description="Calculate the capacitance and inductance for an L-type antenna tuner")
         parser.add_argument('sr', type=float, help="Source resistance in Ohms, typically 50")
         parser.add_argument('lr', type=float, help="Load resistance in Ohms")
         parser.add_argument('f', type=float, help="In Hz")
