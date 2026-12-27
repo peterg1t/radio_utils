@@ -37,6 +37,7 @@ class main_cli(cmd.Cmd):
             wavelength = frequency_to_wavelength(frequency)
             print(f"Wavelength = {wavelength:.4f} m")
         except SystemExit:
+            parser.print_help()
             pass
     
     
@@ -60,6 +61,7 @@ class main_cli(cmd.Cmd):
             else: 
                 print(f"Frequency = {frequency:.6g} Hz")
         except SystemExit:
+            parser.print_help()
             pass
 
 
@@ -73,6 +75,7 @@ class main_cli(cmd.Cmd):
             perloss = 100 * 10 ** (db/20)
             print(f"% loss = {perloss:.4f} %")
         except SystemExit:
+            parser.print_help()
             pass
 
 
@@ -86,6 +89,7 @@ class main_cli(cmd.Cmd):
             db = 20*math.log10(perloss/100)
             print(f"dB = {db:.4f} dB")
         except SystemExit:
+            parser.print_help()
             pass
 
     def do_ant_len(self, arg:str) -> None:
@@ -100,6 +104,7 @@ class main_cli(cmd.Cmd):
             print(f"Half-wavelength = {antenna_length/2:.4f} m")
             print(f"Quarter-wavelength = {antenna_length/4:.4f} m")
         except SystemExit:
+            parser.print_help()
             pass
 
     def do_bands(self, arg:str) -> None:
@@ -120,6 +125,7 @@ class main_cli(cmd.Cmd):
             print(f"  1.25 m ->    222 -    225   MHz, center ->    223.5  MHz ")
             print(f" 70 cm   ->    430 -    450   MHz, center ->    440    MHz ")
         except SystemExit:
+            parser.print_help()
             pass
 
     def do_tuner_calc(self, arg: str) -> None:
@@ -156,7 +162,7 @@ class main_cli(cmd.Cmd):
             else:
                 return f"{value * 1e12:.4g} pF"
 
-        parser = argparse.ArgumentParser(description="Calculate the capacitance and inductance for an L-type antenna tuner")
+        parser = argparse.ArgumentParser(description="Calculate the capacitance and inductance for an L-type antenna tuner", formatter_class=argparse.ArgumentDefaultsHelpFormatter)
         parser.add_argument('sr', type=float, help="Source resistance in Ohms, typically 50")
         parser.add_argument('lr', type=float, help="Load resistance in Ohms")
         parser.add_argument('f', type=float, help="In Hz")
@@ -178,6 +184,7 @@ class main_cli(cmd.Cmd):
             print(f"Inductance={format_inductance(L)}", f"({L} H)")
             print(f"Capacitance={format_capacitance(C)}", f"({C} F)")
         except SystemExit:
+            parser.print_help()
             pass
 
 
@@ -190,6 +197,7 @@ class main_cli(cmd.Cmd):
             resistive = float(args.r)
             print(f"Impedance = { math.sqrt(resistive*50) } Ohms")
         except SystemExit:
+            parser.print_help()
             pass
 
     def do_morse(self, arg: str) -> None:
@@ -223,6 +231,7 @@ class main_cli(cmd.Cmd):
             print("Z __..")
 
         except SystemExit:
+            parser.print_help()
             pass
 
 
@@ -265,6 +274,7 @@ class main_cli(cmd.Cmd):
             plt.ylabel("Radiation efficiency")
             plt.show()
         except SystemExit:
+            parser.print_help()
             pass
 
     def do_exit(self, arg: str) -> None:
